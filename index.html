@@ -203,6 +203,7 @@
         .nm-cat { width: 150px; height: 150px; }
         .nm-cat .ln { fill: none; stroke: var(--honey); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
         .nm-cat .thin { stroke-width: 1.5; }
+        .nm-cat .lamp { stroke-width: .9; }
         .nm-cat .fillbg { fill: #241810; }
         .nm-cat .dot { fill: var(--honey); }
         .nm-cat .zz { font: 500 9px var(--sans, sans-serif); fill: var(--honey); opacity: .7; animation: nmZz 3s ease-in-out infinite; }
@@ -314,6 +315,50 @@
         .me-inner p { margin-bottom: 1.1rem; }
         .me .btn { background: transparent; cursor: pointer; font-family: var(--sans); }
 
+        /* works at a glance */
+        .glance { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.8rem; border-top: 1px solid var(--faint); border-bottom: 1px solid var(--faint); }
+        .glance a { display: block; height: 100%; padding: .9rem .9rem .9rem 0; text-decoration: none; }
+        .glance b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.15; color: var(--cream); transition: color .25s; }
+        .glance a:hover b { color: var(--honey); }
+        .glance span { font-size: .84rem; color: var(--mute); }
+        #skills, #newsletter { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+        #neuro, #gtd { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+        #newsletter .issue-latest { margin-top: 0; }
+        /* tools: two apps side by side */
+        .tool { display: flex; flex-direction: column; }
+        .tool .nm-cat, .tool .stamp { width: 124px; height: 124px; margin-bottom: 1rem; }
+        .tool .lead { font-family: var(--serif); font-size: 1.4rem; line-height: 1.25; color: var(--honey); margin-bottom: .7rem; }
+        .tool .note { margin-top: .8rem; font-size: .88rem; color: var(--mute); }
+        .tool .actions { margin-top: auto; padding-top: 1.4rem; }
+        .tool .stamp { overflow: visible; margin-left: 6px; }
+        .stamp rect { fill: none; stroke: var(--honey); }
+        .stamp .s-out { stroke-width: 4; fill: rgba(245, 196, 130, .07); }
+        .stamp .s-in { stroke-width: 1.3; opacity: .65; }
+        .stamp text { font-family: 'Songti SC', 'Noto Serif SC', 'STSong', serif; font-size: 30px; font-weight: 700; letter-spacing: .06em; fill: var(--honey); }
+        .stamp g { transition: transform .25s cubic-bezier(.2, 1.6, .4, 1); transform-origin: 60px 60px; }
+        #gtd:hover .stamp g { transform: rotate(-4deg) scale(1.06); transform-origin: 60px 60px; }
+        @media (max-width: 820px) { .glance { grid-template-columns: minmax(0, 1fr); } .glance a { padding: .6rem 0; } }
+
+        /* separate pages: home, works, bookshelf */
+        body[data-view="home"] .view, body[data-view="works"] main > :not(#works), body[data-view="books"] main > :not(#books) { display: none; }
+        [hidden] { display: none !important; }
+        .view { min-height: 100svh; padding: calc(var(--nav-h) + 2.5rem) 0 4rem; }
+        .view .sec-head { margin-bottom: 1.6rem; }
+        .glance a.on b { color: var(--honey); }
+        .glance a { border-bottom: 2px solid transparent; }
+        .glance a.on { border-bottom-color: var(--honey); }
+        .reviews { max-height: none; overflow: visible; padding-right: 0; }
+        .book-note { padding: clamp(1.4rem, 4vw, 2.6rem); }
+        .rv p { font-size: 1rem; }
+        .gate { min-height: 80svh; display: flex; align-items: center; background: #22170E; padding: 4rem 0; }
+        .gate .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+        .gate-card { display: flex; flex-direction: column; min-height: 15rem; padding: clamp(1.5rem, 3vw, 2.4rem); text-decoration: none; border: 1px solid var(--faint); border-radius: 16px; background: var(--card); transition: border-color .25s, background .25s; }
+        .gate-card:hover { border-color: rgba(245, 196, 130, .5); background: var(--card-hover); }
+        .gate-card b { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; color: var(--cream); }
+        .gate-card span { margin-top: .7rem; color: var(--mute); }
+        .gate-card i { margin-top: auto; font-style: normal; font-size: 1.5rem; color: var(--honey); }
+        @media (max-width: 700px) { .gate .wrap { grid-template-columns: minmax(0, 1fr); } .gate-card { min-height: 11rem; } }
+
         /* 5. about */
         .about { padding: 7rem 0 6rem; }
         .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: end; }
@@ -356,7 +401,7 @@
         @media (prefers-reduced-motion: reduce) { .reveal, .bridge .line, .bridge .down { opacity: 1; transform: none; filter: none; transition: none; } .scroll-cue i, .nm-cat .glow, .nm-cat .zz { animation: none; } }
     </style>
 </head>
-<body>
+<body data-view="home">
     <div id="cursor"></div>
     <div id="cursor-dot"></div>
 
@@ -365,6 +410,7 @@
         <div class="nav-links">
             <a class="nav-link" href="#research">Research</a>
             <a class="nav-link" href="#works">Works</a>
+            <a class="nav-link" href="#tools">Tools</a>
             <a class="nav-link nav-shelf" href="#books" aria-label="Bookshelf"><svg class="shelf-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 17.5h15M4 15V4h3v11zM8.5 15V6.5h3V15zM12.6 15l1.9-9.7 2.9.6-1.9 9.6z"/></svg><span>Bookshelf</span></a>
             <a class="nav-link" href="#about">About</a>
             <a class="nav-link" href="#contact">Contact</a>
@@ -445,25 +491,20 @@
         </section>
 
         <!-- 3 ── bridge from research to building -->
-        <section class="bridge" id="bridge">
-            <div class="wrap">
-                <p><span class="line">My research asks how AI is reshaping the way we live, choose and love.</span>
-                   <span class="line"><em>Building with it shows me how AI can truly help, in everyday work and in business.</em></span></p>
-                <a class="down" href="#works">What I've built ↓</a>
-            </div>
-        </section>
 
         <!-- 4 ── works -->
-        <section class="works" id="works">
+        <section class="works view" id="works">
             <div class="wrap">
-                <div class="screen">
-                    <div class="sec-head reveal">
+                <div class="sec-head">
                     <span class="label">Works</span>
                     <h2>What I've built</h2>
-                    <p>Skills that actually work, writing worth reading, and a small app for deep work.</p>
                 </div>
-
-                    <article class="card feature reveal">
+                <ul class="glance">
+                    <li><a href="#skills" data-tab="skills"><b>Skill Library</b><span>Skills for AI · coming soon</span></a></li>
+                    <li><a href="#newsletter" data-tab="newsletter"><b>Newsletter</b><span>Weekly on LinkedIn</span></a></li>
+                    <li><a href="#tools" data-tab="tools"><b>Well-being &amp; Efficiency Tools</b><span>Neuro-Mentum · Get Things Done</span></a></li>
+                </ul>
+                <article class="card feature reveal" id="skills">
                         <div>
                             <span class="label">Skills</span>
                             <h3>Grace's Skill Library <span class="soon">Coming soon</span></h3>
@@ -476,40 +517,74 @@
                             <div class="pick"><b>Product Risk Audit</b><span>Finds the risks your team didn't think of, including cultural ones.</span></div>
                         </div>
                     </article>
-
-                </div>
-                <div class="screen">
-                    <div class="row-2">
-                        <article class="card reveal">
-                            <span class="label">LinkedIn newsletter · weekly</span>
+                <article hidden class="card feature reveal" id="newsletter">
+                        <div>
+                            <span class="label">My weekly newsletter on LinkedIn</span>
                             <h3>Signals Across Markets</h3>
-                            <p>Macro forces, tech news, society and AI, read from a humanistic perspective.</p>
-                            <div id="issues">
-                                <a class="issue-latest" href="https://www.linkedin.com/newsletters/7422191016994217984/" target="_blank" rel="noopener"><small>Latest issue</small><b>Read the newsletter on LinkedIn</b></a>
-                            </div>
+                            <p>Every week I write about macro forces, tech news, society and AI, from a humanistic perspective.</p>
                             <div class="actions">
-                                <a class="btn btn-main" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7422191016994217984" target="_blank" rel="noopener">Subscribe</a>
+                                <a class="btn btn-main" href="https://www.linkedin.com/build-relation/newsletter-follow?entityUrn=7422191016994217984" target="_blank" rel="noopener">Subscribe on LinkedIn</a>
                                 <a class="sbtn sbtn-mail" href="https://www.linkedin.com/newsletters/7422191016994217984/" target="_blank" rel="noopener">
                                     <svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path class="outline" d="M12 8 H188 Q196 8 196 16 V68 Q196 76 188 76 H12 Q4 76 4 68 V16 Q4 8 12 8 Z"/><path class="detail" d="M8 13 L100 38 L192 13"/></svg>
                                     <span class="txt">All issues ↗</span>
                                 </a>
                             </div>
+                        </div>
+                        <div id="issues">
+                                <a class="issue-latest" href="https://www.linkedin.com/newsletters/7422191016994217984/" target="_blank" rel="noopener"><small>Latest issue</small><b>Read the newsletter on LinkedIn</b></a>
+                            </div>
+                    </article>
+                <div id="tools" hidden>
+                    <div class="row-2">
+                        <article class="card tool reveal" id="neuro">
+                            <svg class="nm-cat" viewBox="0 0 120 120" role="img" aria-label="A line-drawn cat asleep under a glowing lamp">
+                            <g transform="translate(68 20) scale(1.4)">
+                                <ellipse class="glow" cx="12" cy="18" rx="9" ry="6"/>
+                                <path class="ln lamp" d="M12 20v4M5 18l-3 3M19 18l3 3M8 22l-1.5 3.5M16 22l1.5 3.5" opacity=".8"/>
+                                <path class="ln lamp" d="M12 -30v34.5M4 13a8 8.5 0 0 1 16 0zM9.5 13a2.5 2.5 0 0 0 5 0z"/>
+                            </g>
+                            <g transform="translate(4 58) scale(.66)">
+                                <path class="ln fillbg" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
+                                <path class="ln" d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
+                                <path class="ln fillbg" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
+                                <ellipse class="ln fillbg" cx="40" cy="86" rx="10" ry="5"/><ellipse class="ln fillbg" cx="64" cy="86" rx="10" ry="5"/>
+                                <path class="ln thin" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+                                <path class="ln thin" d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
+                            </g>
+                            <text class="zz" x="52" y="62">z</text><text class="zz z2" x="60" y="54">z</text>
+                        </svg>
+                            <span class="label">Mac app · deep work</span>
+                            <h3>Neuro-Mentum</h3>
+                            <p class="lead">Most focus tools stop at the bell.</p>
+                            <p>After your work session, the focus clock ends and you go straight to your phone, still carrying whatever the last fifty minutes left behind: a wired buzz, a foggy head, a worry you never wrote down. Breaks that don't really rest you pile up, and by mid-afternoon each round is harder to start and shorter to hold. Neuro-Mentum is the app that reminds you to “Move” while you focus, and “Rest” your brain after.</p>
+                            <div class="actions">
+                                <a class="btn btn-main" href="https://steady-fox-201948.netlify.app/#breath" target="_blank" rel="noopener">See how it works ↗</a>
+                            </div>
                         </article>
-
-                        <article class="card reveal">
-                            <span class="label">Lessons · Skill Workshop</span>
-                            <h3>Skill Workshop <span class="soon">Coming soon</span></h3>
-                            <p>How I design skills that hold up in real work: the method behind them, and how to write and test your own.</p>
-                            <ul class="wiki">
-                                <li><b class="wiki-t">How to create a skill <span class="soon">Coming soon</span></b><span>From a job you keep repeating to a tested skill.</span></li>
-                                <li><b class="wiki-t">Context is everything</b><span>What an LLM actually reads, and why it changes the result.</span></li>
-                                <li><b class="wiki-t">Test a skill before you ship it</b><span>A real test run, and the one change it forced.</span></li>
-                            </ul>
+                        <article class="card tool reveal" id="gtd">
+                            <svg class="stamp" viewBox="0 0 120 120" role="img" aria-label="A red-ink style stamp reading 达成, meaning done">
+                                <g transform="rotate(-9 60 60)">
+                                    <rect class="s-out" x="14" y="14" width="92" height="92" rx="9"/>
+                                    <rect class="s-in" x="21" y="21" width="78" height="78" rx="3"/>
+                                    <text x="60" y="71" text-anchor="middle">达成</text>
+                                </g>
+                            </svg>
+                            <span class="label">Web app · project management</span>
+                            <h3>Get Things Done</h3>
+                            <p class="lead">A stamp for every task you finish.</p>
+                            <p>A project management tool I made for myself. You can split each project into different tasks, and receive a stamp, like in a notebook, when a task is completed.</p>
+                            <p class="note">Watch out: some bugs haven't been fixed yet. I am still trying it out first.</p>
+                            <div class="actions">
+                                <a class="btn btn-main" href="https://get-things-done-595d94.netlify.app/" target="_blank" rel="noopener">Try it ↗</a>
+                            </div>
                         </article>
                     </div>
-
                 </div>
-                <div class="screen" id="books">
+            </div>
+        </section>
+
+        <section class="works view" id="books">
+            <div class="wrap">
                     <div class="sec-head reveal">
                         <h2>Books <button class="ive" type="button" id="meOpen" aria-haspopup="dialog" aria-label="i: a little more about me" title="A little more about me">i</button> liked</h2>
                         <p class="hint">Tap the “i” to meet me.</p>
@@ -555,35 +630,6 @@
                         </article>
                     </div>
                 </div>
-                <div class="screen">
-                    <article class="card nm reveal">
-                        <div>
-                            <span class="label">Mac app · deep work</span>
-                            <h3>Neuro-Mentum</h3>
-                            <p>A quiet desk lamp in your Mac menu bar. Focus in rounds, then take a short recovery break chosen for how you feel, so the prefrontal cortex can recover.</p>
-                            <div class="actions">
-                                <a class="btn btn-main" href="https://steady-fox-201948.netlify.app/#how" target="_blank" rel="noopener">See how it works ↗</a>
-                            </div>
-                        </div>
-                        <svg class="nm-cat" viewBox="0 0 120 120" role="img" aria-label="A line-drawn cat asleep under a glowing lamp">
-                            <g transform="translate(68 20) scale(1.4)">
-                                <ellipse class="glow" cx="12" cy="18" rx="9" ry="6"/>
-                                <path class="ln thin" d="M12 20v4M5 18l-3 3M19 18l3 3M8 22l-1.5 3.5M16 22l1.5 3.5" opacity=".8"/>
-                                <path class="ln" d="M12 -30v34.5M4 13a8 8.5 0 0 1 16 0zM9.5 13a2.5 2.5 0 0 0 5 0z"/>
-                            </g>
-                            <g transform="translate(4 58) scale(.66)">
-                                <path class="ln fillbg" d="M70 40c34-8 74-4 82 22 4 14-4 24-20 24H52"/>
-                                <path class="ln" d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
-                                <path class="ln fillbg" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
-                                <ellipse class="ln fillbg" cx="40" cy="86" rx="10" ry="5"/><ellipse class="ln fillbg" cx="64" cy="86" rx="10" ry="5"/>
-                                <path class="ln thin" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
-                                <path class="ln thin" d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
-                            </g>
-                            <text class="zz" x="52" y="62">z</text><text class="zz z2" x="60" y="54">z</text>
-                        </svg>
-                    </article>
-                </div>
-            </div>
         </section>
 
         <!-- 5 ── about -->
@@ -693,13 +739,14 @@
 
         /* nav: clear over the photo, frosted once you scroll past it */
         const nav = $('#nav');
-        const sections = ['research', 'works', 'about', 'contact'].map(id => document.getElementById(id));
+        const sections = ['research', 'about', 'contact'].map(id => document.getElementById(id));
         function onScrollNav() {
             nav.classList.toggle('solid', hero.getBoundingClientRect().bottom < 80);
             let cur = '';
             sections.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .4) cur = s.id; });
-            const shelf = $('#books').getBoundingClientRect();
-            if (cur === 'works' && shelf.top < innerHeight * .4 && shelf.bottom > innerHeight * .4) cur = 'books';
+            const view = document.body.dataset.view;
+            if (view === 'books') cur = 'books';
+            if (view === 'works') cur = tab === 'tools' ? 'tools' : 'works';
             $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
         }
 
@@ -784,11 +831,35 @@
             if (pinned) scrollTo({ top: research.offsetTop + (research.offsetHeight - innerHeight) * (i + .5) / 4, behavior: reduce ? 'auto' : 'smooth' });
             else document.getElementById('t-' + id).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
         }
+        history.scrollRestoration = "manual";
+        const PAGES = { works: ['works', 'skills'], skills: ['works', 'skills'], newsletter: ['works', 'newsletter'], tools: ['works', 'tools'], neuro: ['works', 'tools'], gtd: ['works', 'tools'], books: ['books'] };
+        let tab = 'skills';
         function route() {
             const h = location.hash.slice(1);
-            if (h.startsWith('research/')) goThread(h.split('/')[1]);
-            else if (h === 'research') scrollTo({ top: research.offsetTop, behavior: reduce ? 'auto' : 'smooth' });
+            const [view, t] = PAGES[h] || ['home'];
+            const changed = document.body.dataset.view !== view;
+            document.body.dataset.view = view;
+            if (t) {
+                tab = t;
+                ['skills', 'newsletter', 'tools'].forEach(id => { const el = document.getElementById(id); el.hidden = id !== t; if (id === t) { el.classList.add('in'); el.querySelectorAll('.reveal').forEach(r => r.classList.add('in')); } });
+                $$('.glance a').forEach(a => { a.classList.toggle('on', a.dataset.tab === t); a.setAttribute('aria-current', a.dataset.tab === t); });
+            }
+            if (view !== 'home') { if (changed) scrollTo({ top: 0, behavior: 'instant' }); }
+            else {
+                if (changed) layout();
+                if (h.startsWith('research/')) goThread(h.split('/')[1]);
+                else { const el = h && document.getElementById(h); if (el) el.scrollIntoView({ behavior: changed || reduce ? 'instant' : 'smooth' }); else if (changed) scrollTo({ top: 0, behavior: 'instant' }); }
+            }
+            onScrollNav();
         }
+        document.addEventListener('click', e => {
+            const a = e.target.closest('a[href^="#"]:not([href^="#research"])');
+            if (!a) return;
+            e.preventDefault();
+            try { history.pushState(null, '', a.getAttribute('href')); } catch (err) { location.hash = a.getAttribute('href'); }
+            route();
+        });
+        addEventListener('popstate', route);
         document.addEventListener('click', e => {
             const a = e.target.closest('a[href^="#research"]');
             if (!a) return;
@@ -802,6 +873,7 @@
         addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScrollHero(); onScrollNav(); onScrollResearch(); ticking = false; }); } }, { passive: true });
         addEventListener('resize', () => { layout(); onScrollNav(); });
         layout(); onScrollNav(); onScrollHero();
+        route();
         if (location.hash.startsWith('#research')) setTimeout(route, 80);
 
         /* <details> open and close smoothly instead of jumping */
