@@ -459,6 +459,46 @@
             .thread::before, .thread:nth-of-type(even)::before { left: 0; right: auto; }
         }
         @media (prefers-reduced-motion: reduce) { .thread:not(.done) > *, .thread:not(.done) .type > p { opacity: 1; } }
+
+        /* works page: three filter pills, open content without big cards */
+        #works .sec-head h2 { font-size: clamp(2.8rem, 5vw, 3.6rem); }
+        #works .glance { display: flex; flex-wrap: wrap; gap: .8rem; border: 0; margin: 0 0 2.6rem; }
+        #works .glance li { flex: 1 1 15rem; }
+        #works .glance a { display: block; text-align: center; padding: .6rem 1.2rem .7rem; border: 1.5px solid rgba(245, 196, 130, .4); border-radius: 999px; transition: background .25s, border-color .25s; }
+        #works .glance a:hover { border-color: var(--honey); background: rgba(245, 196, 130, .1); }
+        #works .glance a.on { background: var(--honey); border-color: var(--honey); box-shadow: 0 8px 24px -10px rgba(245, 196, 130, .7); }
+        #works .glance b { font-size: 1.4rem; }
+        #works .glance a.on b, #works .glance a.on span { color: #22170E; }
+        #works .card, #works .card:hover { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; transform: none; backdrop-filter: none; }
+        #works .pick, #works .pick:hover { background: none; border: 0; border-top: 1px solid var(--faint); border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+        #works .row-2 { gap: 0; }
+        @media (min-width: 821px) {
+            #works .tool { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 1.3rem; align-content: start; justify-items: start; }
+            #works .tool > * { grid-column: 2; }
+            #works .tool > .nm-cat, #works .tool > .stamp { position: static; grid-column: 1; grid-row: 1 / span 4; width: 96px; height: 96px; margin: 0; }
+            #works #neuro { padding-right: 2.2rem; }
+            #works #gtd { padding-left: 2.2rem; border-left: 1px solid var(--faint); }
+            #works .tool .label { padding-right: 0; }
+        }
+        /* softer, see-through filters and less rounded buttons */
+        .btn { border-radius: 11px; }
+        #works .glance a { border-radius: 14px; border: 1px solid rgba(245, 196, 130, .22); background: rgba(248, 236, 209, .03); }
+        #works .glance a:hover { border-color: rgba(245, 196, 130, .45); background: rgba(245, 196, 130, .07); }
+        #works .glance a.on { background: rgba(245, 196, 130, .14); border-color: rgba(245, 196, 130, .65); box-shadow: inset 0 1px 0 rgba(255, 236, 200, .14); }
+        #works .glance a.on b { color: var(--honey); }
+        #works .glance a.on span { color: var(--cream); }
+        .thread-word { text-wrap: balance; }
+        /* let's talk, with the reading list underneath */
+        .contact { padding-top: 1.5rem; }
+        .contact .sources { margin-top: 2.2rem; }
+        .contact .sources-body { text-align: left; }
+
+        /* reading list: columns float in as it unfolds */
+        .sources[open] .sources-body > div { animation: floatUp .8s cubic-bezier(.2, .7, .2, 1) both; }
+        .sources[open] .sources-body > div:nth-child(2) { animation-delay: .15s; }
+        .sources[open] .sources-body > div:nth-child(3) { animation-delay: .3s; }
+        .sources[open] .sources-body > div:nth-child(4) { animation-delay: .45s; }
+        @media (prefers-reduced-motion: reduce) { .sources[open] .sources-body > div { animation: none; } }
 </style>
 </head>
 <body data-view="home">
@@ -726,15 +766,6 @@
                     <li><b>IBM</b> · Product Management: An Introduction <span>· 2026</span></li>
                     <li><b>Amazon</b> · Fundamentals of Machine Learning and AI <span>· 2026</span></li>
                 </ul>
-                <details class="sources">
-                    <summary>The AI news and sources I read</summary>
-                    <div class="sources-body">
-                        <div><b>Engineering</b><ul><li><a href="https://news.smol.ai/" target="_blank" rel="noopener">AI News</a></li><li><a href="https://www.latent.space/" target="_blank" rel="noopener">Latent Space</a></li><li><a href="https://karpathy.ai/" target="_blank" rel="noopener">Andrej Karpathy</a></li></ul></div>
-                        <div><b>Policy</b><ul><li><a href="https://aisafetychina.substack.com/" target="_blank" rel="noopener">AI Safety in China</a></li><li><a href="https://www.humanetech.com/" target="_blank" rel="noopener">Center for Humane Technology</a></li></ul></div>
-                        <div><b>Newsletters &amp; blogs</b><ul><li><a href="https://www.ycombinator.com/blog" target="_blank" rel="noopener">Y Combinator</a></li><li><a href="https://aibusiness.com/" target="_blank" rel="noopener">AI Business</a></li><li><a href="https://techcrunch.com/category/startups/" target="_blank" rel="noopener">TechCrunch Startups</a></li><li><a href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener">Lenny's Newsletter</a></li><li><a href="https://www.ignorance.ai/" target="_blank" rel="noopener">Artificial Ignorance</a></li><li><a href="https://www.elenaverna.com/" target="_blank" rel="noopener">Elena's Growth Scoop</a></li><li><a href="https://www.theaivalley.com/" target="_blank" rel="noopener">AI Valley</a></li></ul></div>
-                        <div><b>Macro insights</b><ul><li><a href="https://futurumgroup.com/" target="_blank" rel="noopener">Futurum Signals</a></li><li><a href="https://www.gartner.com/en/insights" target="_blank" rel="noopener">Gartner</a></li><li><a href="https://nielseniq.com/global/en/insights/" target="_blank" rel="noopener">NIQ IQ Brief</a></li><li><a href="https://www.human8.com/" target="_blank" rel="noopener">human8 trend report</a></li></ul></div>
-                    </div>
-                </details>
             </div>
         </section>
 
@@ -748,6 +779,15 @@
                     <a class="btn" href="https://www.linkedin.com/in/lingeguo2004/" target="_blank" rel="noopener">LinkedIn ↗</a>
                     <a class="btn" href="https://github.com/lingegrace" target="_blank" rel="noopener">GitHub ↗</a>
                 </div>
+                <details class="sources">
+                    <summary>The AI news and sources I read</summary>
+                    <div class="sources-body">
+                        <div><b>Engineering</b><ul><li><a href="https://news.smol.ai/" target="_blank" rel="noopener">AI News</a></li><li><a href="https://www.latent.space/" target="_blank" rel="noopener">Latent Space</a></li><li><a href="https://karpathy.ai/" target="_blank" rel="noopener">Andrej Karpathy</a></li></ul></div>
+                        <div><b>Policy</b><ul><li><a href="https://aisafetychina.substack.com/" target="_blank" rel="noopener">AI Safety in China</a></li><li><a href="https://www.humanetech.com/" target="_blank" rel="noopener">Center for Humane Technology</a></li></ul></div>
+                        <div><b>Newsletters &amp; blogs</b><ul><li><a href="https://www.ycombinator.com/blog" target="_blank" rel="noopener">Y Combinator</a></li><li><a href="https://aibusiness.com/" target="_blank" rel="noopener">AI Business</a></li><li><a href="https://techcrunch.com/category/startups/" target="_blank" rel="noopener">TechCrunch Startups</a></li><li><a href="https://www.lennysnewsletter.com/" target="_blank" rel="noopener">Lenny's Newsletter</a></li><li><a href="https://www.ignorance.ai/" target="_blank" rel="noopener">Artificial Ignorance</a></li><li><a href="https://www.elenaverna.com/" target="_blank" rel="noopener">Elena's Growth Scoop</a></li><li><a href="https://www.theaivalley.com/" target="_blank" rel="noopener">AI Valley</a></li></ul></div>
+                        <div><b>Macro insights</b><ul><li><a href="https://futurumgroup.com/" target="_blank" rel="noopener">Futurum Signals</a></li><li><a href="https://www.gartner.com/en/insights" target="_blank" rel="noopener">Gartner</a></li><li><a href="https://nielseniq.com/global/en/insights/" target="_blank" rel="noopener">NIQ IQ Brief</a></li><li><a href="https://www.human8.com/" target="_blank" rel="noopener">human8 trend report</a></li></ul></div>
+                    </div>
+                </details>
                 <p class="footer">built with curiosity · 2026</p>
             </div>
         </section>
@@ -920,6 +960,7 @@
             a.onfinish = () => {
                 if (d.classList.contains('closing')) { d.open = false; d.classList.remove('closing'); }
                 d.style.overflow = ''; delete d.dataset.anim;
+                if (d.open && d.matches('.sources')) d.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             };
         });
 
