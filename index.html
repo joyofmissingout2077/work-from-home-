@@ -738,6 +738,13 @@
         .me a.btn[href*="spotify"] { background: var(--blush); color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
         .me a.btn[href*="spotify"]:hover { background: var(--red); color: #fff; }
 
+        /* works: titles, texts and buttons sit on the same lines */
+        #skills.obj, #newsletter.obj { display: flex; flex-direction: column; gap: 0; }
+        .obj > .thing.paper { height: 210px; margin-top: 0; }
+        .paper .cols { height: 30px; }
+        .tag h3 { white-space: nowrap; font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
+        @media (max-width: 1100px) { .tag h3 { white-space: normal; } }
+
         /* graduation confetti */
         .confetti { position: fixed; z-index: 150; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; }
         .confetti.dot { border-radius: 50%; }
