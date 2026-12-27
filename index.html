@@ -97,7 +97,7 @@
         .scroll-cue i { width: 1px; height: 42px; background: linear-gradient(var(--cream), transparent); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
         @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-        /* 2. research: pinned, scrolling moves through i–iv, text types itself */
+        /* 2. research: pinned, scrolling moves through i–iv, text floats in */
         .research { position: relative; }
         .research.pinned { height: 440vh; }
         .r-stage { position: relative; overflow: hidden; }
@@ -132,7 +132,7 @@
         .ch.cur { position: relative; }
         .ch.cur::after { content: ''; position: absolute; right: -2px; top: .15em; bottom: .05em; width: 2px; background: var(--honey); animation: blink .9s steps(1) infinite; }
         @keyframes blink { 50% { opacity: 0; } }
-        .thread-word { display: none; font-family: var(--serif); font-style: italic; font-size: 2.3rem; color: var(--honey); line-height: 1; }
+        .thread-word { display: none; font-family: var(--serif); font-style: italic; font-size: 1.8rem; color: var(--honey); line-height: 1.15; }
         .research:not(.pinned) .r-stage { padding: 5rem 0 2rem; }
         .research:not(.pinned) .r-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
         .research:not(.pinned) .r-index, .research:not(.pinned) .r-progress { display: none; }
@@ -399,7 +399,67 @@
         .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); }
         .reveal.in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .reveal, .bridge .line, .bridge .down { opacity: 1; transform: none; filter: none; transition: none; } .scroll-cue i, .nm-cat .glow, .nm-cat .zz { animation: none; } }
-    </style>
+    
+        /* works page: keep both tool cards and their buttons on one screen */
+        @media (min-width: 821px) {
+            #works.view { padding: calc(var(--nav-h) + .8rem) 0 1rem; }
+            #works .sec-head { margin-bottom: .7rem; } #works .sec-head h2 { font-size: 2.3rem; margin-top: 0; }
+            #works .glance { margin-bottom: 1rem; } #works .glance a { padding: .5rem .9rem .5rem 0; } #works .glance b { font-size: 1.2rem; }
+            #works .tool { position: relative; padding: 1.3rem 1.5rem; }
+            #works .tool .nm-cat, #works .tool .stamp { position: absolute; top: .7rem; right: 1rem; width: 78px; height: 78px; margin: 0; }
+            #works .tool h3 { font-size: 1.8rem; margin: .1rem 0 .2rem; } #works .tool .label { padding-right: 90px; }
+            #works .tool .lead { font-size: 1.15rem; margin-bottom: .4rem; }
+            #works .tool p:not(.lead) { font-size: .9rem; line-height: 1.6; }
+            #works .tool .note { margin-top: .4rem; font-size: .8rem; } #works .tool .actions { padding-top: .8rem; }
+        }
+        /* bookshelf: shelf on top, the review starts on the same screen */
+        #books.view { padding-top: calc(var(--nav-h) + .9rem); }
+        #books .sec-head { margin-bottom: .4rem; } #books .sec-head h2 { font-size: 2.3rem; margin-top: 0; }
+        #books .shelf { scroll-margin-top: calc(var(--nav-h) + 4px); padding-top: 12px; }
+        #books .book-note { margin-top: 1rem; padding-top: 1rem; }
+        @media (min-width: 821px) and (max-height: 860px) {
+            #books .book { height: 208px; } #books .book:nth-of-type(2) { height: 224px; } #books .book:nth-of-type(3) { height: 200px; } #books .book:nth-of-type(4) { height: 216px; }
+            #books .book:nth-of-type(5) { height: 204px; } #books .book:nth-of-type(6) { height: 220px; } #books .book:nth-of-type(7) { height: 230px; }
+            #books .book .zh { font-size: .84rem; letter-spacing: .02em; } #books .book .en { font-size: .65rem; } #books .shelf .ghost { max-height: 196px; }
+        }
+        /* titles type out, the review floats up */
+        .tc { opacity: 0; animation: tcOn .01s linear forwards, tcCaret .06s linear; animation-delay: inherit; }
+        @keyframes tcOn { to { opacity: 1; } }
+        @keyframes tcCaret { from, to { box-shadow: 2px 0 0 #6B4226; } }
+        .float { animation: floatUp 1s cubic-bezier(.2, .7, .2, 1) both; }
+        @keyframes floatUp { from { opacity: 0; transform: translateY(16px); filter: blur(5px); } to { opacity: 1; transform: none; filter: none; } }
+        @media (prefers-reduced-motion: reduce) { .tc, .float { animation: none; opacity: 1; } }
+
+        /* research index: the whole phrase reads clearly, not just the first word */
+        .r-index a { color: var(--cream); opacity: .72; transition: color .35s, opacity .35s; }
+        .r-index a:hover, .r-index a.on { opacity: 1; }
+        .r-index .word { font-size: clamp(1.6rem, 2.5vw, 2.15rem); }
+        .r-index .gloss { font-family: var(--serif); font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.15; }
+        .r-index a.on .gloss { color: var(--honey); }
+
+        /* research as a timeline: speak → through → analyze → pursue, alternating sides */
+        .research:not(.pinned) .r-grid { display: block; }
+        .research:not(.pinned) .r-side { text-align: center; margin-bottom: 2.5rem; }
+        .research:not(.pinned) .r-main { position: relative; }
+        .research .r-main::before, .research .r-main::after { content: ''; position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; background: var(--faint); }
+        .research .r-main::before { bottom: 0; }
+        .research .r-main::after { height: var(--p, 0%); background: var(--honey); }
+        .research:not(.pinned) .thread { position: relative; width: calc(50% - 2.8rem); border-top: 0; padding: 0 0 5rem; scroll-margin-top: calc(var(--nav-h) + 2rem); }
+        .research:not(.pinned) .thread:nth-of-type(even) { margin-left: auto; }
+        .thread::before { content: ''; position: absolute; z-index: 1; top: .7rem; right: calc(-2.8rem - 7px); width: 14px; height: 14px; border-radius: 50%; background: #22170E; border: 2px solid var(--honey); box-sizing: border-box; transition: background .5s, box-shadow .5s; }
+        .thread:nth-of-type(even)::before { right: auto; left: calc(-2.8rem - 7px); }
+        .thread.done::before { background: var(--honey); box-shadow: 0 0 14px var(--honey); }
+        .research:not(.pinned) .thread-word { font-size: clamp(1.9rem, 3.4vw, 2.8rem); margin-bottom: 1rem; }
+        .thread h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+        .thread:not(.done) > *, .thread:not(.done) .type > p { opacity: 0; }
+        .thread.done > .thread-word, .thread.done > .label, .thread.done > h3 { animation: floatUp 1s cubic-bezier(.2, .7, .2, 1) both; }
+        @media (max-width: 820px) {
+            .research .r-main::before, .research .r-main::after { left: 7px; }
+            .research:not(.pinned) .thread, .research:not(.pinned) .thread:nth-of-type(even) { width: auto; margin: 0; padding: 0 0 3.5rem 2rem; }
+            .thread::before, .thread:nth-of-type(even)::before { left: 0; right: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) { .thread:not(.done) > *, .thread:not(.done) .type > p { opacity: 1; } }
+</style>
 </head>
 <body data-view="home">
     <div id="cursor"></div>
@@ -436,16 +496,16 @@
                     <div class="r-side">
                         <span class="label">My research</span>
                         <ol class="r-index">
-                            <li><a href="#research/speak"><span class="num">i.</span><span class="word">speak</span><span class="gloss">for the marginalized</span></a></li>
-                            <li><a href="#research/through"><span class="num">ii.</span><span class="word">through</span><span class="gloss">a socio-technical lens</span></a></li>
-                            <li><a href="#research/analyze"><span class="num">iii.</span><span class="word">analyze</span><span class="gloss">human · technology interaction</span></a></li>
-                            <li><a href="#research/pursue"><span class="num">iv.</span><span class="word">pursue</span><span class="gloss">the best practice</span></a></li>
+                            <li><a href="#research/speak"><span class="num">i.</span><span class="word">Speak</span><span class="gloss">for the marginalized</span></a></li>
+                            <li><a href="#research/through"><span class="num">ii.</span><span class="word">Through</span><span class="gloss">a socio-technical lens</span></a></li>
+                            <li><a href="#research/analyze"><span class="num">iii.</span><span class="word">Analyze</span><span class="gloss">human · technology interaction</span></a></li>
+                            <li><a href="#research/pursue"><span class="num">iv.</span><span class="word">Pursue</span><span class="gloss">the best practice</span></a></li>
                         </ol>
                         <div class="r-progress" aria-hidden="true"><i id="rBar"></i></div>
                     </div>
                     <div class="r-main">
                         <article class="thread" id="t-speak">
-                            <span class="thread-word">i. speak</span>
+                            <span class="thread-word">i. Speak for the marginalized</span>
                             <div class="label">Thread 01 / 04 · AI deception</div>
                             <h3>Unmasking the Shadows of AI — Deceptive Capabilities in LLMs</h3>
                             <div class="type">
@@ -455,7 +515,7 @@
                             </div>
                         </article>
                         <article class="thread" id="t-through">
-                            <span class="thread-word">ii. through</span>
+                            <span class="thread-word">ii. Through a socio-technical lens</span>
                             <div class="label">Thread 02 / 04 · Algorithmic audit</div>
                             <h3>Unmasking Artificial Intimacy — A Critical Audit of Microsoft's XiaoIce</h3>
                             <div class="type">
@@ -465,7 +525,7 @@
                             </div>
                         </article>
                         <article class="thread" id="t-analyze">
-                            <span class="thread-word">iii. analyze</span>
+                            <span class="thread-word">iii. Analyze human · technology interaction</span>
                             <div class="label">Thread 03 / 04 · Oxford MSc thesis</div>
                             <h3>The Velvet Cage of AI Companions — Illusions of Intimacy and Control</h3>
                             <div class="type">
@@ -476,7 +536,7 @@
                             </div>
                         </article>
                         <article class="thread" id="t-pursue">
-                            <span class="thread-word">iv. pursue</span>
+                            <span class="thread-word">iv. Pursue the best practice</span>
                             <div class="label">Thread 04 / 04 · Policy</div>
                             <h3>Policy Recommendations to the Cyberspace Administration of China</h3>
                             <div class="type">
@@ -604,7 +664,7 @@
                             <span class="ghost lean-l two" style="--w:24px;--h:212px" aria-hidden="true"></span>
                         </div>
                         <div class="plank" aria-hidden="true"></div>
-                        <article class="book-note" aria-live="polite">
+                        <article class="book-note">
                             <div>
                             <h3><span id="bookZh" lang="zh-CN">人间失格</span> <span class="ja" id="bookJa" lang="ja">人間失格</span></h3>
                             <div class="en-title" id="bookEn">No Longer Human</div>
@@ -750,56 +810,23 @@
             $$('.nav-link').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
         }
 
-        /* typewriter: every character is in the page from the start (search engines read it); untyped ones are invisible */
-        function prepare(el) {
-            if (el.dataset.prepared) return;
-            el.dataset.prepared = '1';
-            const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), texts = [];
-            while (walker.nextNode()) if (walker.currentNode.nodeValue.trim()) texts.push(walker.currentNode);
-            texts.forEach(t => {
-                const frag = document.createDocumentFragment();
-                for (const c of t.nodeValue) { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; frag.appendChild(s); }
-                t.parentNode.replaceChild(frag, t);
-            });
+        /* research text floats in, one paragraph after another */
+        function revealThread(article) {
+            [...article.querySelector('.type').children].forEach((p, i) => { p.classList.remove('float'); void p.offsetWidth; p.style.animationDelay = (.12 + i * .28) + 's'; p.classList.add('float'); });
+            article.classList.add('done');
         }
-        const MS_PER_CHAR = 16, SENTENCE_PAUSE = 520, START_PAUSE = 450;
-        let typing = null;
-        function typeThread(article) {
-            if (typing) typing.cancel();
-            const box = article.querySelector('.type');
-            if (article.classList.contains('done') || reduce) { article.classList.add('done'); return; }
-            prepare(box);
-            const chars = [...box.querySelectorAll('.ch')];
-            let i = 0, last = performance.now(), wait = START_PAUSE, carry = 0, stop = false;
-            const step = now => {
-                if (stop) return;
-                let dt = now - last; last = now;
-                if (wait > 0) { wait -= dt; if (wait > 0) return requestAnimationFrame(step); dt = -wait; }
-                carry += dt;
-                while (carry >= MS_PER_CHAR && i < chars.length) {
-                    carry -= MS_PER_CHAR;
-                    const c = chars[i++];
-                    c.classList.add('v');
-                    const m = c.closest('mark');
-                    if (m && m.lastElementChild === c) m.classList.add('lit');
-                    if ('.;?!'.includes(c.textContent) && chars[i] && chars[i].textContent === ' ') { wait = SENTENCE_PAUSE; carry = 0; break; }
-                    if (c.textContent === ',' ) carry -= MS_PER_CHAR * 4;
-                }
-                box.querySelectorAll('.cur').forEach(x => x.classList.remove('cur'));
-                if (i < chars.length) { chars[i - 1] && chars[i - 1].classList.add('cur'); requestAnimationFrame(step); }
-                else { article.classList.add('done'); typing = null; }
-            };
-            requestAnimationFrame(step);
-            typing = { cancel() { stop = true; chars.forEach(c => c.classList.add('v')); box.querySelectorAll('.cur').forEach(x => x.classList.remove('cur')); article.classList.add('done'); typing = null; } };
-        }
-        $$('.thread').forEach(a => a.addEventListener('click', e => { if (!e.target.closest('a') && typing) typing.cancel(); }));
+
+        /* the timeline fills as you scroll down it */
+        const tline = $('.r-main');
+        const fillLine = () => { const r = tline.getBoundingClientRect(); tline.style.setProperty('--p', Math.min(100, Math.max(0, (innerHeight * .6 - r.top) / r.height * 100)) + '%'); };
+        addEventListener('scroll', fillLine, { passive: true }); fillLine();
 
         /* research: pinned on large screens, stacked on phones / short screens / reduced motion */
         const research = $('#research'), threads = $$('.thread'), index = $$('.r-index a'), bar = $('#rBar');
         const ids = ['speak', 'through', 'analyze', 'pursue'];
         let pinned = null, active = -1, stackedObs;
         function layout() {
-            const want = !reduce && innerWidth >= 860 && innerHeight >= 620;
+            const want = false; // timeline layout on every screen
             if (want === pinned) return;
             pinned = want;
             research.classList.toggle('pinned', pinned);
@@ -811,7 +838,7 @@
             active = i;
             threads.forEach((t, k) => t.classList.toggle('on', k === i));
             index.forEach((a, k) => a.classList.toggle('on', k === i));
-            typeThread(threads[i]);
+            revealThread(threads[i]);
         }
         function onScrollResearch() {
             if (!pinned) return;
@@ -822,7 +849,7 @@
         }
         function watchStacked() {
             if (stackedObs) return;
-            stackedObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !pinned) { typeThread(en.target); stackedObs.unobserve(en.target); } }), { threshold: .3 });
+            stackedObs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !pinned) { revealThread(en.target); stackedObs.unobserve(en.target); } }), { threshold: .3 });
             threads.forEach(t => { if (!t.classList.contains('done')) stackedObs.observe(t); });
         }
         function goThread(id) {
@@ -906,13 +933,28 @@
             $('#bookJa').textContent = b.dataset.ja || '';
             $('#bookEn').textContent = b.dataset.en;
             $('#bookBy').textContent = b.dataset.by;
-            bookNo = i; showReview();
+            bookNo = i; showReview(); playNote();
+            $('.shelf').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }));
         $$('.lang button').forEach(btn => btn.addEventListener('click', () => {
             lang = btn.dataset.lang;
             $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x === btn));
-            showReview();
+            showReview(); playNote(false);
         }));
+
+        /* book details type out letter by letter, then the review floats in */
+        function playNote(retype = true) {
+            let t = .1;
+            if (retype) ['#bookZh', '#bookJa', '#bookEn', '#bookBy'].forEach(id => {
+                const el = $(id), text = el.textContent;
+                el.textContent = ''; el.setAttribute('aria-label', text);
+                [...text].forEach(c => { const s = document.createElement('span'); s.className = 'tc'; s.setAttribute('aria-hidden', 'true'); s.textContent = c; s.style.animationDelay = t + 's'; el.append(s); t += .055; });
+                t += .15;
+            });
+            $$('.rv').filter(r => !r.hidden).forEach(r => [...r.children].forEach((p, i) => { p.classList.remove('float'); void p.offsetWidth; p.style.animationDelay = (t + i * .35) + 's'; p.classList.add('float'); }));
+        }
+        new MutationObserver(() => { if (document.body.dataset.view === 'books') playNote(); }).observe(document.body, { attributeFilter: ['data-view'] });
+        if (document.body.dataset.view === 'books') playNote();
         /* "I've" opens the introduction; closing it leaves you where you were on the shelf */
         const me = $('#me');
         $('#meOpen').addEventListener('click', () => { me.showModal(); me.scrollTop = 0; });
