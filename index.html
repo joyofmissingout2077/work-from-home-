@@ -744,6 +744,22 @@
         .paper .cols { height: 30px; }
         .tag h3 { white-space: nowrap; font-size: clamp(1.15rem, 1.7vw, 1.55rem); }
         @media (max-width: 1100px) { .tag h3 { white-space: normal; } }
+        /* envelope: the flap folds up and stays in view, the seal stays put, then the letter slides out */
+        .env-flap { background: none; clip-path: none; transform-origin: top; transform: perspective(700px) rotateX(0deg); transition: transform .5s ease .4s, z-index 0s .65s; }
+        .env-flap::before { content: ''; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(#F2E8D5, #E6D7BD); }
+        .envelope:hover .env-flap, .envelope:focus-visible .env-flap { transform: perspective(700px) rotateX(180deg); z-index: 0; transition: transform .5s ease 0s, z-index 0s .25s; }
+        .envelope:hover .env-flap::before, .envelope:focus-visible .env-flap::before { background: linear-gradient(#E9DCC4, #DCCBAE); }
+        .envelope .seal, .envelope:hover .seal, .envelope:focus-visible .seal { opacity: 1; transform: none; }
+        /* the cat wakes with the lamp */
+        #works .eyes-shut { opacity: 0; transition: opacity .3s; }
+        #works .eyes-open { transform-box: fill-box; transform-origin: center; transition: opacity .3s; animation: catBlink 4.5s infinite; }
+        #works .nm-cat .zz { opacity: 0; animation: none; }
+        #works.lights-off .eyes-shut { opacity: 1; }
+        #works.lights-off .eyes-open { opacity: 0; animation: none; }
+        #works.lights-off .nm-cat .zz { animation: nmZz 3s ease-in-out infinite; }
+        #works.lights-off .nm-cat .glow { opacity: 0; }
+        @keyframes catBlink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+        .envelope:hover .letter, .envelope:focus-visible .letter { transform: translateY(-36%); transition: transform .6s cubic-bezier(.3, 1.2, .5, 1) .5s; }
 
         /* graduation confetti */
         .confetti { position: fixed; z-index: 150; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; }
@@ -839,7 +855,7 @@
                 <div class="sill-row">
                     <div class="group g-site"><span class="g-label"><b>a website</b> for skills</span><div class="g-items">
                     <article class="obj" id="skills" style="--d:0">
-                        <a class="thing drawer" href="https://joyofmissingout2077.github.io/skill-library/" target="_blank" rel="noopener" aria-label="Open Grace's Skill Library"><span class="cards"><i>Your Voice</i><i>Socratic Tutor</i><i>Product Risk Audit</i></span><span class="box"><span class="plate">Skills · A – Z</span><span class="knob"></span></span></a>
+                        <a class="thing drawer" href="https://joyofmissingout2077.github.io/skill-library/" target="_blank" rel="noopener" aria-label="Open Grace's Skill Library"><span class="cards"><i>Your Voice</i><i>Product Risk Audit</i><i>Socratic Tutor</i></span><span class="box"><span class="plate">Skills · A – Z</span><span class="knob"></span></span></a>
                         <div class="tag"><span class="no">No. 01</span><h3>Grace's Skill Library</h3><p><em>AI is good at output. But input is the work.</em> 28 free AI skills for students and professionals: deep research, literature reviews, writing in your own voice, meeting actions, decision memos, learning and exam practice, marketing and product work.</p>
                             <div class="actions"><a class="btn btn-red" href="https://joyofmissingout2077.github.io/skill-library/" target="_blank" rel="noopener">Check this out</a></div></div>
                     </article>
@@ -853,7 +869,7 @@
                     </div></div>
                     <div class="group g-apps"><span class="g-label"><b>two apps</b> · tools for focus and doing</span><div class="g-items">
                     <article class="obj" id="neuro" style="--d:2">
-                        <a class="thing cushion-wrap" href="https://steady-fox-201948.netlify.app/#breath" target="_blank" rel="noopener" aria-label="See how Neuro-Mentum works"><span class="cushion"></span><svg class="nm-cat" viewBox="0 0 120 120" role="img" aria-label="A line-drawn cat asleep under a glowing lamp">
+                        <a class="thing cushion-wrap" href="https://steady-fox-201948.netlify.app/#breath" target="_blank" rel="noopener" aria-label="See how Neuro-Mentum works"><span class="cushion"></span><svg class="nm-cat" viewBox="0 0 120 120" role="img" aria-label="A line-drawn cat under a lamp: awake while the light is on, asleep when it is off">
                             <g transform="translate(68 20) scale(1.4)">
                                 <ellipse class="glow" cx="12" cy="18" rx="9" ry="6"/>
                                 <path class="ln lamp" d="M12 20v4M5 18l-3 3M19 18l3 3M8 22l-1.5 3.5M16 22l1.5 3.5" opacity=".8"/>
@@ -864,7 +880,7 @@
                                 <path class="ln" d="M156 66c12-2 14-16 6-20-6-3-11 3-7 8"/>
                                 <path class="ln fillbg" d="M24 40l-2-22 16 12c6-3 14-3 20 0l16-12-2 22c6 6 8 14 6 22-3 14-16 22-30 22s-27-8-30-22c-2-8 0-16 6-22z"/>
                                 <ellipse class="ln fillbg" cx="40" cy="86" rx="10" ry="5"/><ellipse class="ln fillbg" cx="64" cy="86" rx="10" ry="5"/>
-                                <path class="ln thin" d="M34 52q4 3 8 0M54 52q4 3 8 0"/>
+                                <path class="ln thin eyes-shut" d="M34 52q4 3 8 0M54 52q4 3 8 0"/><g class="eyes-open"><ellipse cx="38" cy="51" rx="3.4" ry="4.2" fill="#4F7F3A"/><ellipse cx="58" cy="51" rx="3.4" ry="4.2" fill="#4F7F3A"/><circle cx="39.3" cy="49.4" r="1.3" fill="#fff"/><circle cx="59.3" cy="49.4" r="1.3" fill="#fff"/></g>
                                 <path class="ln thin" d="M44 62q2 2.5 4 0q2 2.5 4 0M28 58h-10M28 63l-9 3M68 58h10M68 63l9 3"/>
                             </g>
                             <text class="zz" x="52" y="62">z</text><text class="zz z2" x="60" y="54">z</text>
